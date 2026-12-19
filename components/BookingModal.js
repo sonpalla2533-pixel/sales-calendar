@@ -322,7 +322,7 @@ export default function BookingModal({date,booking,onClose,onSaved}){
           <label className="full">หมายเหตุ<textarea rows="3" value={form.note||""} onChange={e=>set("note",e.target.value)} placeholder="รายละเอียดเพิ่มเติม"/></label>
           <div className="full totals"><div><span>ค่าที่พัก</span><b>{money(accommodation)} บาท</b></div><div><span>อาหาร</span><b>{money(foodTotal)} บาท</b></div><div><span>ค่าใช้จ่ายเพิ่ม</span><b>{money(extraTotal)} บาท</b></div><div className="grand"><span>รวมทั้งหมด</span><b>{money(total)} บาท</b></div></div>
           <label>มัดจำ (บาท)<input type="number" min="0" value={form.deposit??0} onChange={e=>set("deposit",e.target.value)}/></label><div className="remaining-box"><span>คงเหลือ</span><b>{money(remaining)} บาท</b></div>
-          <label className="full">สถานะ<select value={form.status||"booked"} onChange={e=>set("status",e.target.value)}><option value="booked">จองแล้ว</option><option value="waiting_payment">รอชำระเงิน</option><option value="maintenance">ปิดปรับปรุง</option></select></label>
+          <label className="full">สถานะ<select value={form.status||"booked"} onChange={e=>set("status",e.target.value)}><option value="booked">จองแล้ว</option><option value="waiting_payment">รอชำระเงิน</option><option value="maintenance">ปิดปรับปรุง</option><option value="agoda">Agoda</option></select></label>
         </div>
         {message&&<div className="error">{message}</div>}
         <div className="actions"><button className="btn secondary" onClick={()=>booking?setMode("view"):onClose()}>ยกเลิก</button><button className="btn primary" disabled={saving||!form.customer_name} onClick={save}>{saving?"กำลังบันทึก…":"บันทึก"}</button></div>
