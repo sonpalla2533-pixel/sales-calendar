@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "../lib/supabase";
 import BookingModal from "../components/BookingModal";
 
-const STATUS={booked:"จองแล้ว",waiting_payment:"รอชำระเงิน",maintenance:"ปิดปรับปรุง",cancelled:"ยกเลิก"};
+const STATUS={booked:"จองแล้ว",waiting_payment:"รอชำระเงิน",maintenance:"ปิดปรับปรุง",cancelled:"ยกเลิก", agoda:"Agoda"};
 const thaiMonths=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
 const thaiWeek=["อา.","จ.","อ.","พ.","พฤ.","ศ.","ส."];
 const META_PREFIX="__SC_META__", META_NOTE="__SC_NOTE__", META_FOOD="__SC_DATA__";
