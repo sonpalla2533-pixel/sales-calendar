@@ -113,9 +113,10 @@ export default function BookingModal({date,booking,onClose,onSaved}){
   async function save(){
     setSaving(true); setMessage("");
     if(!form.check_in || !form.check_out || form.check_out<=form.check_in){setMessage("กรุณาเลือกวันเช็คเอาท์ให้หลังวันเช็คอิน");setSaving(false);return;}
-    if(!form.customer_name.trim()){setMessage("กรุณากรอกชื่อผู้จอง");setSaving(false);return;}
+    const isAgoda=form.status==="agoda";
+    if(!isAgoda&&!form.customer_name.trim()){setMessage("กรุณากรอกชื่อผู้จอง");setSaving(false);return;}
     const meta={check_in:form.check_in,check_out:form.check_out,booking_type:form.booking_type,food_items:form.food_items||[],extra_items:form.extra_items||[]};
-    const payload={booking_date:form.check_in,customer_name:form.customer_name.trim(),phone:form.phone||"",food:`${META_FOOD}${JSON.stringify(meta)}`,adults:Number(form.adults||0),children:Number(form.children||0),note:storedNote(form.note,meta),status:form.status,deposit:Number(form.deposit||0),remaining};
+    const payload={booking_date:form.check_in,customer_name:isAgoda?"Agoda":form.customer_name.trim(),phone:form.phone||"",food:`${META_FOOD}${JSON.stringify(meta)}`,adults:Number(form.adults||0),children:Number(form.children||0),note:storedNote(form.note,meta),status:form.status,deposit:Number(form.deposit||0),remaining};
     const result=booking?await supabase.from("bookings").update(payload).eq("id",booking.id):await supabase.from("bookings").insert(payload);
     if(result.error) setMessage(result.error.message); else onSaved();
     setSaving(false);
@@ -325,7 +326,7 @@ export default function BookingModal({date,booking,onClose,onSaved}){
           <label className="full">สถานะ<select value={form.status||"booked"} onChange={e=>set("status",e.target.value)}><option value="booked">จองแล้ว</option><option value="waiting_payment">รอชำระเงิน</option><option value="maintenance">ปิดปรับปรุง</option><option value="agoda">Agoda</option></select></label>
         </div>
         {message&&<div className="error">{message}</div>}
-        <div className="actions"><button className="btn secondary" onClick={()=>booking?setMode("view"):onClose()}>ยกเลิก</button><button className="btn primary" disabled={saving||!form.customer_name} onClick={save}>{saving?"กำลังบันทึก…":"บันทึก"}</button></div>
+        <div className="actions"><button className="btn secondary" onClick={()=>booking?setMode("view"):onClose()}>ยกเลิก</button><button className="btn primary" disabled={saving||(!form.customer_name&&form.status!=="agoda")} onClick={save}>{saving?"กำลังบันทึก…":"บันทึก"}</button></div>
       </>}
     </div>
   </div>;
