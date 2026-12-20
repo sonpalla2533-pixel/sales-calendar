@@ -88,10 +88,10 @@ export default function BookingModal({date,booking,onClose,onSaved}){
     setFoodDraft({name:"",price:""}); setExtraDraft({name:"",price:""});
     if(booking){
       const b=normalizeBooking(booking);
-      setForm({check_in:b.check_in,check_out:b.check_out,customer_name:b.customer_name||"",phone:b.phone||"",booking_type:b.booking_type,adults:b.adults??1,children:b.children??0,deposit:b.deposit??0,status:b.status||"booked",food_items:b.food_items,extra_items:b.extra_items,note:b.note||""});
+      setForm({check_in:b.check_in,check_out:b.check_out,customer_name:b.customer_name||"",booking_source:b.booking_source||"",phone:b.phone||"",booking_type:b.booking_type,adults:b.adults??1,children:b.children??0,deposit:b.deposit??0,status:b.status||"booked",food_items:b.food_items,extra_items:b.extra_items,note:b.note||""});
       setMoveDate(b.check_in);
     } else {
-      setForm({check_in:date,check_out:addDays(date,1),customer_name:"",phone:"",booking_type:"room",adults:1,children:0,deposit:0,status:"booked",food_items:[],extra_items:[],note:""});
+      setForm({check_in:date,check_out:addDays(date,1),customer_name:"",booking_source:"",phone:"",booking_type:"room",adults:1,children:0,deposit:0,status:"booked",food_items:[],extra_items:[],note:""});
       setMoveDate(date||"");
     }
   },[booking,date]);
@@ -113,10 +113,10 @@ export default function BookingModal({date,booking,onClose,onSaved}){
   async function save(){
     setSaving(true); setMessage("");
     if(!form.check_in || !form.check_out || form.check_out<=form.check_in){setMessage("กรุณาเลือกวันเช็คเอาท์ให้หลังวันเช็คอิน");setSaving(false);return;}
-    const isAgoda=form.status==="agoda";
+    const isAgoda=form.booking_source==="agoda"||form.booking_source==="booking";
     if(!isAgoda&&!form.customer_name.trim()){setMessage("กรุณากรอกชื่อผู้จอง");setSaving(false);return;}
-    const meta={check_in:form.check_in,check_out:form.check_out,booking_type:form.booking_type,food_items:form.food_items||[],extra_items:form.extra_items||[]};
-    const payload={booking_date:form.check_in,customer_name:isAgoda?"Agoda":form.customer_name.trim(),phone:form.phone||"",food:`${META_FOOD}${JSON.stringify(meta)}`,adults:Number(form.adults||0),children:Number(form.children||0),note:storedNote(form.note,meta),status:form.status,deposit:Number(form.deposit||0),remaining};
+    const meta={check_in:form.check_in,check_out:form.check_out,booking_type:form.booking_type,booking_source:form.booking_source||"",food_items:form.food_items||[],extra_items:form.extra_items||[]};
+    const payload={booking_date:form.check_in,customer_name:isAgoda?"Agoda":form.customer_name.trim(),phone:form.phone||"",food:`${META_FOOD}${JSON.stringify(meta)}`,adults:Number(form.adults||0),children:Number(form.children||0),note:storedNote(form.note,meta),status:isAgoda?"booked":form.status,deposit:Number(form.deposit||0),remaining};
     const result=booking?await supabase.from("bookings").update(payload).eq("id",booking.id):await supabase.from("bookings").insert(payload);
     if(result.error) setMessage(result.error.message); else onSaved();
     setSaving(false);
@@ -314,7 +314,7 @@ export default function BookingModal({date,booking,onClose,onSaved}){
         <div className="modal-date">{booking?"แก้ไขการจอง":"เพิ่มการจอง"}</div><h2>{booking?"แก้ไขการจอง":"เพิ่มการจอง"}</h2>
         <div className="form-grid">
           <label>วันเช็คอิน<input type="date" value={form.check_in||""} onChange={e=>set("check_in",e.target.value)}/></label><label>วันเช็คเอาท์<input type="date" value={form.check_out||""} onChange={e=>set("check_out",e.target.value)}/></label>
-          <label>ชื่อผู้จอง<input value={form.customer_name||""} onChange={e=>set("customer_name",e.target.value)} placeholder="ชื่อลูกค้า"/></label><label>เบอร์โทรศัพท์<input value={form.phone||""} onChange={e=>set("phone",e.target.value)} placeholder="เบอร์โทร"/>
+          <div><label>ชื่อผู้จอง<input value={form.customer_name||""} onChange={e=>set("customer_name",e.target.value)} placeholder="ชื่อลูกค้า"/></label><div className="booking-source-buttons"><button type="button" className={`source-btn ${form.booking_source==="agoda"?"active agoda":""}`} onClick={()=>set("booking_source",form.booking_source==="agoda"?"":"agoda")}>Agoda</button><button type="button" className={`source-btn ${form.booking_source==="booking"?"active booking":""}`} onClick={()=>set("booking_source",form.booking_source==="booking"?"":"booking")}>Booking</button></div></div><label>เบอร์โทรศัพท์<input value={form.phone||""} onChange={e=>set("phone",e.target.value)} placeholder="เบอร์โทร"/>
           </label>
           <div className="full"><label>ประเภทการจอง</label><div className="choice-grid"><button type="button" className={`choice-card ${form.booking_type==="room"?"active":""}`} onClick={()=>set("booking_type","room")}>1 ห้อง<br/><small>{money(ROOM_PRICE)} บาท/คืน</small></button><button type="button" className={`choice-card ${form.booking_type==="house"?"active":""}`} onClick={()=>set("booking_type","house")}>เหมาหลัง<br/><small>{money(HOUSE_PRICE)} บาท/คืน</small></button></div></div>
           <label>ผู้ใหญ่<input type="number" min="0" value={form.adults??0} onChange={e=>set("adults",e.target.value)}/></label><label>เด็ก<input type="number" min="0" value={form.children??0} onChange={e=>set("children",e.target.value)}/></label>
@@ -323,10 +323,10 @@ export default function BookingModal({date,booking,onClose,onSaved}){
           <label className="full">หมายเหตุ<textarea rows="3" value={form.note||""} onChange={e=>set("note",e.target.value)} placeholder="รายละเอียดเพิ่มเติม"/></label>
           <div className="full totals"><div><span>ค่าที่พัก</span><b>{money(accommodation)} บาท</b></div><div><span>อาหาร</span><b>{money(foodTotal)} บาท</b></div><div><span>ค่าใช้จ่ายเพิ่ม</span><b>{money(extraTotal)} บาท</b></div><div className="grand"><span>รวมทั้งหมด</span><b>{money(total)} บาท</b></div></div>
           <label>มัดจำ (บาท)<input type="number" min="0" value={form.deposit??0} onChange={e=>set("deposit",e.target.value)}/></label><div className="remaining-box"><span>คงเหลือ</span><b>{money(remaining)} บาท</b></div>
-          <label className="full">สถานะ<select value={form.status||"booked"} onChange={e=>set("status",e.target.value)}><option value="agoda">Agoda</option><option value="booked">จองแล้ว</option><option value="waiting_payment">รอชำระเงิน</option><option value="maintenance">ปิดปรับปรุง</option></select></label>
+          <label className="full">สถานะ<select value={form.status||"booked"} onChange={e=>set("status",e.target.value)}><option value="booked">จองแล้ว</option><option value="waiting_payment">รอชำระเงิน</option><option value="maintenance">ปิดปรับปรุง</option></select></label>
         </div>
         {message&&<div className="error">{message}</div>}
-        <div className="actions"><button className="btn secondary" onClick={()=>booking?setMode("view"):onClose()}>ยกเลิก</button><button className="btn primary" disabled={saving||(!form.customer_name&&form.status!=="agoda")} onClick={save}>{saving?"กำลังบันทึก…":"บันทึก"}</button></div>
+        <div className="actions"><button className="btn secondary" onClick={()=>booking?setMode("view"):onClose()}>ยกเลิก</button><button className="btn primary" disabled={saving||(!form.customer_name&&!form.booking_source)} onClick={save}>{saving?"กำลังบันทึก…":"บันทึก"}</button></div>
       </>}
     </div>
   </div>;
