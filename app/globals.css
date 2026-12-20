@@ -372,3 +372,42 @@ button{-webkit-tap-highlight-color:transparent}
 .source-btn.active{border-color:#2196f3;background:#eaf5ff;color:#1676c5}
 
 .day.channel-agoda.today strong,.day.channel-booking.today strong{background:#df2850;color:#fff}
+
+/* Mobile booking form: keep all fields and confirmation buttons within one viewport */
+@media (max-width:700px){
+  .modal-backdrop{align-items:center!important;padding:4px!important;overflow:hidden!important}
+  .modal{height:auto!important;max-height:calc(100dvh - 8px)!important;overflow:hidden!important;padding:9px 10px 8px!important;border-radius:16px!important}
+  .modal-date{font-size:11px!important;line-height:1!important;margin:0!important}
+  .modal h2{font-size:17px!important;line-height:1.05!important;margin:1px 0 5px!important}
+  .close-btn{width:30px!important;height:30px!important;right:6px!important;top:6px!important;font-size:22px!important}
+  .form-grid{gap:3px 6px!important}
+  .form-grid label{font-size:10px!important;line-height:1!important;gap:2px!important}
+  .form-grid input,.form-grid select,.form-grid textarea,.modal>input{height:29px!important;min-height:29px!important;padding:3px 6px!important;font-size:16px!important;line-height:1.05!important;border-radius:7px!important}
+  .form-grid input[type=date]{height:29px!important;min-height:29px!important}
+  .form-grid textarea{height:31px!important;min-height:31px!important}
+  .booking-source-buttons{gap:4px!important;margin-top:3px!important}
+  .source-btn{padding:3px 8px!important;font-size:11px!important;line-height:1!important;min-height:24px!important}
+  .choice-grid{gap:4px!important;margin-top:2px!important}
+  .choice-card{height:35px!important;min-height:35px!important;padding:3px 5px!important;font-size:11px!important;line-height:1!important}
+  .choice-card small{font-size:8px!important}
+  .expandable{padding-top:3px!important}
+  .expand-btn{font-size:10px!important;line-height:1!important}
+  .quick-presets{margin-top:2px!important}
+  .quick-preset{padding:4px 6px!important;font-size:10px!important;line-height:1!important;border-radius:6px!important}
+  .totals{padding:3px 6px!important;font-size:10px!important;border-radius:7px!important}
+  .totals>div{padding:1px 0!important}
+  .totals .grand{font-size:12px!important;margin-top:1px!important;padding-top:2px!important}
+  .remaining-box{min-height:29px!important;padding:3px 6px!important;font-size:10px!important;border-radius:7px!important}
+  .remaining-box b{font-size:12px!important}
+  .actions{margin-top:4px!important;gap:4px!important}
+  .actions .btn{height:30px!important;min-height:30px!important;padding:3px 6px!important;font-size:11px!important;border-radius:7px!important}
+}
+@media(max-height:740px) and (max-width:700px){
+  .modal{padding:6px 8px 5px!important}
+  .modal h2{margin-bottom:3px!important}
+  .form-grid{gap:2px 5px!important}
+  .form-grid input,.form-grid select,.form-grid textarea,.modal>input{height:26px!important;min-height:26px!important}
+  .form-grid textarea{height:27px!important;min-height:27px!important}
+  .choice-card{height:31px!important;min-height:31px!important}
+  .actions .btn{height:27px!important;min-height:27px!important}
+}
