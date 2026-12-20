@@ -370,3 +370,5 @@ button{-webkit-tap-highlight-color:transparent}
 .booking-source-buttons{display:flex;gap:6px;margin-top:5px}
 .source-btn{border:1px solid #d8dadd;border-radius:8px;background:#fff;color:#555;padding:6px 12px;font-weight:600;font-size:13px}
 .source-btn.active{border-color:#2196f3;background:#eaf5ff;color:#1676c5}
+
+.day.channel-agoda.today strong,.day.channel-booking.today strong{background:#df2850;color:#fff}
