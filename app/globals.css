@@ -30,7 +30,7 @@ button{-webkit-tap-highlight-color:transparent}
 .day.status-maintenance{border-color:#55585d;background:#f0f1f2}
 .day.status-agoda{border-color:#2196f3;background:#eaf5ff}
 .day.status-agoda strong{color:#1676c5}
-.day.today{border:2px solid #f59e0b !important;outline:2px solid #f59e0b;outline-offset:-2px}.day.today strong{background:transparent;color:inherit;border-radius:0;width:auto;height:auto;display:block}
+.day.today strong{background:#df2850;color:#fff;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;margin:auto}
 .mini-status{position:absolute;bottom:5px;left:3px;right:3px;margin:0;text-align:center;font-size:11px;line-height:1.1;background:#f1f2f4;border-radius:10px;padding:3px 2px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .day.empty{border-color:transparent;background:transparent;cursor:default}
 .day.empty:hover{transform:none}
@@ -364,3 +364,9 @@ button{-webkit-tap-highlight-color:transparent}
 .quick-preset{border:1px solid #cfe8da;background:#f0faf4;color:#168b52;border-radius:9px;padding:7px 12px;font-size:13px;font-weight:800;cursor:pointer}
 .quick-preset:active{background:#dff4e8}
 @media(max-width:700px){.quick-presets{gap:5px;margin-top:5px}.quick-preset{font-size:11px;padding:5px 9px;border-radius:7px}}
+
+.day.channel-agoda,.day.channel-booking{border-color:#2196f3;background:#eaf5ff}
+.day.channel-agoda strong,.day.channel-booking strong{color:#1676c5}
+.booking-source-buttons{display:flex;gap:6px;margin-top:5px}
+.source-btn{border:1px solid #d8dadd;border-radius:8px;background:#fff;color:#555;padding:6px 12px;font-weight:600;font-size:13px}
+.source-btn.active{border-color:#2196f3;background:#eaf5ff;color:#1676c5}
