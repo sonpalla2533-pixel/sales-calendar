@@ -113,10 +113,12 @@ export default function BookingModal({date,booking,onClose,onSaved}){
   async function save(){
     setSaving(true); setMessage("");
     if(!form.check_in || !form.check_out || form.check_out<=form.check_in){setMessage("กรุณาเลือกวันเช็คเอาท์ให้หลังวันเช็คอิน");setSaving(false);return;}
-    const isAgoda=form.booking_source==="agoda"||form.booking_source==="booking";
-    if(!isAgoda&&!form.customer_name.trim()){setMessage("กรุณากรอกชื่อผู้จอง");setSaving(false);return;}
+    const sourceSelected=form.booking_source==="agoda"||form.booking_source==="booking";
+    const typedName=String(form.customer_name||"").trim();
+    if(!sourceSelected&&!typedName){setMessage("กรุณากรอกชื่อผู้จอง หรือเลือก Agoda / Booking");setSaving(false);return;}
+    const displayName=typedName||(form.booking_source==="agoda"?"Agoda":form.booking_source==="booking"?"Booking":"");
     const meta={check_in:form.check_in,check_out:form.check_out,booking_type:form.booking_type,booking_source:form.booking_source||"",food_items:form.food_items||[],extra_items:form.extra_items||[]};
-    const payload={booking_date:form.check_in,customer_name:isAgoda?"Agoda":form.customer_name.trim(),phone:form.phone||"",food:`${META_FOOD}${JSON.stringify(meta)}`,adults:Number(form.adults||0),children:Number(form.children||0),note:storedNote(form.note,meta),status:isAgoda?"booked":form.status,deposit:Number(form.deposit||0),remaining};
+    const payload={booking_date:form.check_in,customer_name:displayName,phone:form.phone||"",food:`${META_FOOD}${JSON.stringify(meta)}`,adults:Number(form.adults||0),children:Number(form.children||0),note:storedNote(form.note,meta),status:sourceSelected?"booked":form.status,deposit:Number(form.deposit||0),remaining};
     const result=booking?await supabase.from("bookings").update(payload).eq("id",booking.id):await supabase.from("bookings").insert(payload);
     if(result.error) setMessage(result.error.message); else onSaved();
     setSaving(false);
